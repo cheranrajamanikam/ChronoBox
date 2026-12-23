@@ -16,6 +16,16 @@ html {
   scroll-behavior: smooth;
   background-color: var(--cb-obsidian);
   color: #ffffff;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+.font-display {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  letter-spacing: -0.035em;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 /* Obsidian hairline architectural grid */
