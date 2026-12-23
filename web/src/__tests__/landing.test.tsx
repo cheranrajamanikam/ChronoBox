@@ -10,8 +10,8 @@ describe("LandingPage flagship experience", () => {
     expect(screen.getByText(/100% Deterministic/i)).toBeInTheDocument();
     expect(screen.getByText(/12% Repro/i)).toBeInTheDocument();
     expect(screen.getByText(/100% Repro/i)).toBeInTheDocument();
-    expect(screen.getByText(/\$42/)).toBeInTheDocument();
-    expect(screen.getByText(/\$0/)).toBeInTheDocument();
+    expect(screen.getAllByText(/\$42/).length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByText(/\$0/).length).toBeGreaterThanOrEqual(2);
 
     const oomCards = screen.getAllByText(/Pandas ETL 512MB Cgroup OOM-Kill/i);
     expect(oomCards.length).toBeGreaterThan(0);
