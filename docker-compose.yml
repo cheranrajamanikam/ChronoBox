@@ -1,0 +1,16 @@
+services:
+  chronobox:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: chronobox-studio
+    ports:
+      - "8080:8080" # Studio UI, REST API, & /ws/live
+      - "4318:4318" # OTLP/HTTP JSON trace receiver (/v1/traces)
+    volumes:
+      - chronobox-data:/data
+    command: ["serve", "--addr", ":8080", "--otlp-addr", ":4318", "--data-dir", "/data"]
+    restart: unless-stopped
+
+volumes:
+  chronobox-data:
