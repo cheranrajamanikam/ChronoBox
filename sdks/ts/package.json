@@ -1,0 +1,11 @@
+{
+  "name": "@chronobox/sdk",
+  "version": "1.0.0",
+  "description": "Zero-dependency TypeScript/Node SDK for ChronoBox deterministic agent recording & replay",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc"
+  }
+}
