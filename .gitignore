@@ -1,0 +1,32 @@
+# Binaries & build artifacts
+bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.*
+
+# Frontend
+web/node_modules/
+web/dist/*
+!web/dist/.keep
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# TypeScript SDK
+sdks/ts/node_modules/
+sdks/ts/dist/
+
+# Environment & IDE
+.env
+.env.local
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
