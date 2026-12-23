@@ -157,6 +157,7 @@ func (s *Server) registerRoutes() {
 	s.mux.HandleFunc("GET /api/v1/health", s.handleHealth)
 	s.mux.HandleFunc("GET /api/v1/ready", s.handleHealth)
 	s.registerBundleRoutes()
+	s.registerInspectRoutes()
 }
 
 // ServeHTTP applies CORS headers and routes requests to the mux or SPA fallback.
