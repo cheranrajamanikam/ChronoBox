@@ -8,11 +8,24 @@ export default defineConfig({
     chunkSizeWarningLimit: 600,
     rollupOptions: {
       output: {
-        manualChunks: {
-          "react-vendor": ["react", "react-dom"],
-          motion: ["framer-motion"],
-          charts: ["recharts"],
-          icons: ["lucide-react"],
+        manualChunks(id) {
+          const norm = id.replace(/\\/g, "/");
+          if (
+            norm.includes("/node_modules/react/") ||
+            norm.includes("/node_modules/react-dom/")
+          ) {
+            return "react-vendor";
+          }
+          if (norm.includes("/node_modules/framer-motion/")) {
+            return "motion";
+          }
+          if (norm.includes("/node_modules/recharts/")) {
+            return "charts";
+          }
+          if (norm.includes("/node_modules/lucide-react/")) {
+            return "icons";
+          }
+          return undefined;
         },
       },
     },

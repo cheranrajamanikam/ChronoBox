@@ -3,6 +3,7 @@ package otel
 import (
 	"bytes"
 	"context"
+	"io"
 	"net/http"
 	"sync"
 	"testing"
@@ -86,16 +87,18 @@ func TestReceiverConcurrentIngestionAndGracefulShutdown(t *testing.T) {
 	}`)
 
 	url := "http://" + rec.Addr() + "/v1/traces"
+	client := &http.Client{Transport: &http.Transport{DisableKeepAlives: true}}
 	var wg sync.WaitGroup
 	for i := 0; i < 6; i++ {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			resp, err := http.Post(url, "application/json", bytes.NewReader(payload))
+			resp, err := client.Post(url, "application/json", bytes.NewReader(payload))
 			if err != nil {
 				t.Errorf("POST /v1/traces failed: %v", err)
 				return
 			}
+			_, _ = io.Copy(io.Discard, resp.Body)
 			_ = resp.Body.Close()
 			if resp.StatusCode != http.StatusOK {
 				t.Errorf("expected 200, got %d", resp.StatusCode)
