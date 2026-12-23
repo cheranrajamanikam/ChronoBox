@@ -1,5 +1,6 @@
 """ChronoBox zero-dependency Python SDK."""
 
+from .client import ReplayLLMClient, canonical_fingerprint, record_subprocess
 from .context import (
     TraceContext,
     build_sandbox_env,
@@ -16,4 +17,7 @@ __all__ = [
     "encode_baggage",
     "parse_baggage",
     "build_sandbox_env",
+    "ReplayLLMClient",
+    "canonical_fingerprint",
+    "record_subprocess",
 ]
