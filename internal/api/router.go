@@ -124,6 +124,7 @@ type Server struct {
 	replayOrch *replay.Orchestrator
 	forkEngine *fork.Engine
 	lastForks  sync.Map // bundleID -> *types.ForkResult
+	wsHub      *WSHub
 	broadcast  func(eventType string, payload any)
 	spaHandler http.Handler
 }
@@ -138,11 +139,14 @@ func WithSPAHandler(h http.Handler) ServerOption {
 
 // NewServer constructs the ChronoBox HTTP API server with CORS and health probes.
 func NewServer(reg *BundleRegistry, opts ...ServerOption) *Server {
+	hub := NewWSHub()
 	s := &Server{
 		registry:   reg,
 		mux:        http.NewServeMux(),
 		replayOrch: replay.NewOrchestrator(),
 		forkEngine: fork.NewEngine(),
+		wsHub:      hub,
+		broadcast:  hub.Broadcast,
 	}
 	for _, opt := range opts {
 		if opt != nil {
@@ -156,6 +160,7 @@ func NewServer(reg *BundleRegistry, opts ...ServerOption) *Server {
 func (s *Server) registerRoutes() {
 	s.mux.HandleFunc("GET /api/v1/health", s.handleHealth)
 	s.mux.HandleFunc("GET /api/v1/ready", s.handleHealth)
+	s.mux.HandleFunc("GET /ws/live", s.wsHub.HandleWS)
 	s.registerBundleRoutes()
 	s.registerInspectRoutes()
 	s.registerActionRoutes()
