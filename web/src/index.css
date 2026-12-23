@@ -1,1 +1,115 @@
 @import "tailwindcss";
+
+:root {
+  --cb-obsidian: #050507;
+  --cb-obsidian-elevated: #0b0b10;
+  --cb-crimson: #ff0f5b;
+  --cb-crimson-glow: #ff2e74;
+  --cb-crimson-deep: #4c0519;
+  --cb-gallery: #ffffff;
+  --cb-gallery-grid: #eff1f5;
+  --cb-glass-border: rgba(255, 255, 255, 0.09);
+  --cb-crimson-border: rgba(255, 15, 91, 0.35);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--cb-obsidian);
+  color: #ffffff;
+}
+
+/* Obsidian hairline architectural grid */
+.bg-obsidian-grid {
+  background-color: #050507;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Alternating Gallery White graph-paper grid */
+.bg-gallery-grid {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, #eff1f5 1px, transparent 1px),
+    linear-gradient(to bottom, #eff1f5 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Volumetric crimson radial glow */
+.crimson-radial {
+  background: radial-gradient(circle at 50% 45%, rgba(255, 15, 91, 0.28) 0%, rgba(76, 5, 25, 0.22) 38%, transparent 72%);
+}
+
+/* Glass surfaces */
+.glass-obsidian {
+  background: linear-gradient(180deg, rgba(16, 16, 22, 0.86) 0%, rgba(8, 8, 12, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(18px);
+}
+
+.glass-crimson {
+  background: linear-gradient(180deg, rgba(38, 6, 19, 0.72) 0%, rgba(10, 5, 9, 0.92) 100%);
+  border: 1px solid rgba(255, 15, 91, 0.35);
+  box-shadow: 0 0 42px -12px rgba(255, 15, 91, 0.45);
+  backdrop-filter: blur(18px);
+}
+
+.text-crimson-glow {
+  color: #ff0f5b;
+  text-shadow: 0 0 28px rgba(255, 15, 91, 0.55), 0 0 64px rgba(255, 46, 116, 0.28);
+}
+
+/* Dual-row opposing infinite marquee */
+@keyframes marquee-left {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 44s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 48s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee-left,
+.marquee-wrapper:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #07070a;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 15, 91, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
