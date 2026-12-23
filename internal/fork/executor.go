@@ -141,6 +141,7 @@ func (e *Engine) ExecuteFork(
 	}
 
 	now := time.Now().UTC()
+	comps, diffSummary := CompareBranches(origSteps, forked, forkStep)
 	res := &types.ForkResult{
 		ForkID:       forkID,
 		BundleID:     meta.ID,
@@ -150,9 +151,10 @@ func (e *Engine) ExecuteFork(
 		OutcomeNote:  outcomeNote,
 		Patches:      req.Patches,
 		ForkedSteps:  forked,
+		Comparisons:  comps,
 		OriginalHead: origSteps[len(origSteps)-1].MerkleHash,
 		ForkedHead:   prevHash,
-		DiffSummary:  fmt.Sprintf("Forked at Step %d across %d steps; new Merkle head %s", forkStep, len(forked), prevHash[:12]),
+		DiffSummary:  diffSummary,
 		CreatedAt:    now,
 	}
 
