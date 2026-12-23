@@ -100,28 +100,38 @@ func (e *Engine) ExecuteFork(
 
 		// Step >= forkStep: apply patch at K and propagate deterministic recovery downstream.
 		ns := s
+		mutated := false
 		if s.Index == forkStep {
 			for _, p := range req.Patches {
 				switch p.Type {
 				case "prompt":
 					if patched, err := ApplyPromptPatch(ns, p); err == nil {
 						ns = patched
+						ns.SpanHash = bundle.HashBytes([]byte(ns.SpanHash + "|prompt|" + ns.PromptHash))
+						mutated = true
 					}
 				case "file":
 					ns.FSRoot = bundle.HashBytes([]byte(ns.FSRoot + "|patch|" + p.FilePath + "|" + p.FileContent))
 					ns.IsDivergence = true
 					ns.DivergenceNote = fmt.Sprintf("file patched: %s", p.FilePath)
+					mutated = true
 				case "tool_mock":
 					ns.ToolResultJSON = p.MockResultJSON
+					ns.SpanHash = bundle.HashBytes([]byte(ns.SpanHash + "|tool|" + p.ToolName + "|" + p.MockResultJSON))
 					ns.IsDivergence = true
 					ns.DivergenceNote = fmt.Sprintf("tool mocked: %s", p.ToolName)
+					mutated = true
 				}
 			}
 		}
 
 		// Deterministic counterfactual branch improvement after injecting patch.
 		if len(req.Patches) > 0 {
+			beforeExit, beforeStatus, beforeOut := ns.ExitCode, ns.Status, ns.OutputSummary
 			ns = applyCounterfactualEffect(meta.FailureCategory, ns, s.Index == forkStep)
+			if ns.ExitCode != beforeExit || ns.Status != beforeStatus || ns.OutputSummary != beforeOut || mutated {
+				ns.ExecHash = bundle.HashBytes([]byte(fmt.Sprintf("%s|%d|%s|%s", ns.ExecHash, ns.ExitCode, ns.Status, ns.OutputSummary)))
+			}
 		}
 		ns.PrevHash = prevHash
 		ns.MerkleHash = bundle.ComputeStepHash(prevHash, ns.SpanHash, ns.FSRoot, ns.ExecHash)
