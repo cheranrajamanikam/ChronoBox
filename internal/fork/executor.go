@@ -142,6 +142,7 @@ func (e *Engine) ExecuteFork(
 
 	now := time.Now().UTC()
 	comps, diffSummary := CompareBranches(origSteps, forked, forkStep)
+	costDelta := CalculateCostDelta(origSteps, forked, meta.Model)
 	res := &types.ForkResult{
 		ForkID:       forkID,
 		BundleID:     meta.ID,
@@ -152,6 +153,7 @@ func (e *Engine) ExecuteFork(
 		Patches:      req.Patches,
 		ForkedSteps:  forked,
 		Comparisons:  comps,
+		CostDelta:    costDelta,
 		OriginalHead: origSteps[len(origSteps)-1].MerkleHash,
 		ForkedHead:   prevHash,
 		DiffSummary:  diffSummary,
