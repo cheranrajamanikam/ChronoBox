@@ -159,6 +159,7 @@ func (s *Server) registerRoutes() {
 	s.registerBundleRoutes()
 	s.registerInspectRoutes()
 	s.registerActionRoutes()
+	s.registerPostmortemRoutes()
 }
 
 // ServeHTTP applies CORS headers and routes requests to the mux or SPA fallback.
